@@ -5,3 +5,9 @@
 /* Documents relevant to the currently selected language only. */
 html[lang="fr"] .contact-cards p:nth-child(2),html[lang="fr"] .contact-cards p:nth-child(4){display:none}
 html[lang="en"] .contact-cards p:nth-child(1),html[lang="en"] .contact-cards p:nth-child(3){display:none}
+/* In English, only four quick-contact cards remain. Remove the decorative grid
+   cell and use a compact layout so no empty slot is left behind. */
+html[lang="en"] .contact-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+html[lang="en"] .contact-cards::before{display:none}
+html[lang="en"] .contact-cards p{border-right:0!important}
+@media(max-width:640px){html[lang="en"] .contact-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}

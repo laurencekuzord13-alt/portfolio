@@ -9,14 +9,62 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-// Ne charge la vidéo du projet que lorsqu'elle approche de l'écran.
+// La vidéo reste en pause au départ et s'arrête hors de l'écran.
 const projectVideoObserver = new IntersectionObserver((entries) => {
   entries.forEach(({ target, isIntersecting }) => {
-    if (isIntersecting) target.play().catch(() => {});
-    else target.pause();
+    if (!isIntersecting) target.pause();
   });
 }, { rootMargin: '200px' });
-document.querySelectorAll('.project-video video').forEach(video => projectVideoObserver.observe(video));
+document.querySelectorAll('.project-video video').forEach(video => {
+  // Charge l'image de la vidéo sur mobile sans déclencher sa lecture.
+  video.preload = 'auto';
+  video.autoplay = false;
+  video.load();
+  projectVideoObserver.observe(video);
+});
+
+const videoLabels = document.documentElement.lang === 'en'
+  ? { play: 'Play video', pause: 'Pause video', playText: 'Play', pauseText: 'Pause' }
+  : { play: 'Lire la vidéo', pause: 'Mettre la vidéo en pause', playText: 'Lire', pauseText: 'Pause' };
+const setupVideoToggle = (container) => {
+  const video = container.querySelector('video');
+  if (!video) return;
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+  let button = container.querySelector('.video-toggle');
+  if (!button) {
+    button = document.createElement('button');
+    button.className = 'video-toggle';
+    button.type = 'button';
+    button.innerHTML = '<span aria-hidden="true">Ⅱ</span><span class="video-toggle__label">Pause</span>';
+    container.append(button);
+  }
+  if (button.dataset.ready) return;
+  button.dataset.ready = 'true';
+  const updateToggle = () => {
+    const paused = video.paused;
+    button.setAttribute('aria-label', paused ? videoLabels.play : videoLabels.pause);
+    button.setAttribute('aria-pressed', String(paused));
+    button.querySelector('[aria-hidden="true"]').textContent = paused ? '▶' : 'Ⅱ';
+    button.querySelector('.video-toggle__label').textContent = paused ? videoLabels.playText : videoLabels.pauseText;
+  };
+  button.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (video.paused) {
+      delete video.dataset.userPaused;
+      video.play().catch(() => {});
+    } else {
+      video.dataset.userPaused = 'true';
+      video.pause();
+    }
+  });
+  video.addEventListener('play', updateToggle);
+  video.addEventListener('pause', updateToggle);
+  updateToggle();
+};
+document.querySelectorAll('.project-video').forEach(setupVideoToggle);
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Navigation d'une seule page, avec une adresse propre sans ancre ni index.html.
@@ -202,10 +250,16 @@ const openProjectModal = (project) => {
   const contentWrap = document.createElement('div');
   contentWrap.className = 'project-modal__content';
   mediaWrap.appendChild(media);
+  media.querySelector('.video-toggle')?.removeAttribute('data-ready');
+  setupVideoToggle(media);
   contentWrap.appendChild(content);
   grid.append(mediaWrap, contentWrap);
   projectModal.append(closeButton, grid);
   projectModal.showModal();
+  const modalVideo = media.querySelector('video');
+  if (modalVideo) {
+    modalVideo.load();
+  }
 };
 
 document.querySelectorAll('.project').forEach((project) => {
@@ -214,11 +268,11 @@ document.querySelectorAll('.project').forEach((project) => {
   project.setAttribute('role', 'button');
   project.setAttribute('aria-label', englishInterface ? `View details for ${title}` : `Voir le détail de ${title}`);
   project.addEventListener('click', (event) => {
-    if (event.target.closest('a')) return;
+    if (event.target.closest('a, button')) return;
     openProjectModal(project);
   });
   project.addEventListener('keydown', (event) => {
-    if (event.target.closest('a')) return;
+    if (event.target.closest('a, button')) return;
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       openProjectModal(project);

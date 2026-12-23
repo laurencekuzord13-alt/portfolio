@@ -11,11 +11,26 @@ const translateHtml = (selector, value) => {
   if (element) element.innerHTML = value;
 };
 
+// Kept near the start so the essential contact links are translated even if a
+// later, optional page section is unavailable.
+const contactTranslations = document.querySelectorAll('.contact-cards p');
+if (contactTranslations[4]) {
+  contactTranslations[4].querySelector('strong').textContent = 'LinkedIn:';
+  contactTranslations[4].querySelector('a').textContent = 'View my LinkedIn profile';
+}
+if (contactTranslations[5]) {
+  contactTranslations[5].querySelector('strong').textContent = 'GitHub:';
+  contactTranslations[5].querySelector('a').textContent = 'View my GitHub profile';
+}
+if (contactTranslations[6]) translateHtml('.contact-cards p:nth-child(7)', '<strong>Availability:</strong> Open to permanent, fixed-term, professional and freelance opportunities.');
+if (contactTranslations[7]) translateHtml('.contact-cards p:nth-child(8)', '<strong>Location:</strong> France · remote or hybrid');
+
 document.querySelectorAll('.topbar nav a').forEach((link, index) => {
   link.textContent = ['Home', 'About', 'Skills', 'Projects', 'Journey'][index];
 });
 translateHtml('.nav-cta', 'Contact me <span>↗</span>');
 document.querySelector('.menu')?.setAttribute('aria-label', 'Open menu');
+document.querySelectorAll('.logo[aria-label]').forEach((logo) => logo.setAttribute('aria-label', 'Laurence Talé Kuzord — home'));
 translateHtml('.eyebrow', '<i></i> PERSONAL PORTFOLIO · 2026');
 translateHtml('.hero h1', 'Imagination<br>gives <em>shape</em><br>to ideas.<br><em>Code brings<br>them to life.</em>');
 translateHtml('.hero-desc', 'Front-end Web Developer.<br>Creating digital experiences and websites.');
@@ -24,9 +39,16 @@ translateHtml('.hero-buttons .under', 'Contact me <span>✉</span>');
 translateText('.hero-foot span:first-child', 'SCROLL TO EXPLORE');
 translateText('.side-label', 'DEVELOPMENT · DESIGN · DETAIL');
 document.querySelector('.flower-stage')?.setAttribute('aria-label', 'Animated white lily illustration');
+document.querySelector('.hero-portrait img')?.setAttribute('alt', 'Laurence Talé Kuzord');
 
 translateText('.about .section-tag', '01  ABOUT');
 translateHtml('.about h2', 'Digital,<br><em>with a touch</em><br>of emotion.');
+translateText('.about-editorial-intro > p', 'I am passionate about creating digital solutions that combine thought, aesthetics and functionality. Curious, diligent and motivated, I want to put my skills to work on meaningful projects.');
+translateHtml('.about-editorial-link', 'Let’s talk about your project <span>↗</span>');
+translateText('.about-objectives small', 'My goals');
+translateText('.about-objectives p', 'To learn, innovate and grow in a stimulating environment as part of a dynamic team.');
+document.querySelector('.about-personal-portrait img')?.setAttribute('alt', 'Portrait of Laurence Talé Kuzord');
+document.querySelector('.about-workspace img')?.setAttribute('alt', 'Laptop displaying code');
 translateText('.body-copy p:not(.muted)', 'I create user-centred web experiences with a strong focus on code readability, performance and accessibility.');
 translateText('.body-copy .muted', 'Based in France · Open to permanent, fixed-term and freelance opportunities.');
 translateHtml('.body-copy .line-link', 'Let’s talk about your project <span>↗</span>');
@@ -35,7 +57,14 @@ translateText('.skills .section-tag', '02  SKILLS');
 translateHtml('.skills .section-title h2', 'Thoughtful ideas.<br><em>Well-crafted experiences.</em>');
 translateText('.skills .section-title p', 'The tools I use to imagine, design and build web experiences.');
 document.querySelectorAll('.skill-card').forEach((card, index) => {
-  const labels = [['01 / INTERFACES', 'Front-end'], ['02 / WORKFLOW', 'Tools'], ['03 / SERVER & DATA', 'Back-end']];
+  const labels = [
+    ['01 / INTERFACES', 'Front-end'],
+    ['02 / SERVER', 'Back-end'],
+    ['03 / DATA', 'Databases'],
+    ['04 / DATA ACCESS', 'ORM'],
+    ['05 / ENVIRONMENT', 'Tools'],
+    ['06 / RELIABILITY', 'Testing & quality'],
+  ];
   card.querySelector('small').textContent = labels[index][0];
   card.querySelector('h3').textContent = labels[index][1];
 });
@@ -134,9 +163,14 @@ translateText('.timeline .subhead', 'Education');
 translateText('.contact .section-tag', '05  LET’S WRITE THE NEXT CHAPTER');
 translateHtml('.contact h2', 'Let’s create something<br><em>remarkable together.</em>');
 translateText('.contact-prompt', 'Are you looking for a web developer or would you like to collaborate on a project? Let’s talk.');
-document.querySelector('.contact-form input[name="name"]').placeholder = 'Full name';
-document.querySelector('.contact-form input[name="email"]').placeholder = 'Email address';
-document.querySelector('.contact-form textarea').placeholder = 'Your message';
+const nameInput = document.querySelector('.contact-form input[name="name"]');
+const emailInput = document.querySelector('.contact-form input[name="email"]');
+const messageInput = document.querySelector('.contact-form textarea');
+if (nameInput) { nameInput.placeholder = 'Full name'; nameInput.setAttribute('aria-label', 'Full name'); }
+if (emailInput) { emailInput.placeholder = 'Email address'; emailInput.setAttribute('aria-label', 'Email address'); }
+if (messageInput) { messageInput.placeholder = 'Your message'; messageInput.setAttribute('aria-label', 'Your message'); }
+document.querySelector('.contact-form input[name="_subject"]')?.setAttribute('value', 'New message from Laurence’s portfolio');
+document.querySelector('.website-field label')?.childNodes[0]?.replaceWith('Website');
 translateHtml('.contact-form button', 'Send <span>↗</span>');
 const contactItems = document.querySelectorAll('.contact-cards p');
 translateHtml(contactItems[0], '<strong>Resume (French):</strong> <a href="assets/document/CV_Laurence_Tale_Kuzord_Portfolio.pdf" download>Download my resume</a>');

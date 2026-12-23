@@ -17,6 +17,7 @@ header,main,footer{position:relative;z-index:2}
 .project-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
 .project-video:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#0b110a66,transparent 65%)}
 .project-video strong,.project-video small,.project-video .art-index{position:relative;z-index:1}
+.video-toggle{position:absolute;right:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:8px 11px;border:1px solid rgba(255,255,255,.62);border-radius:0;background:rgba(9,11,9,.78);color:#fff;font:600 10px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.video-toggle:hover{background:#171d15}.video-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}.video-toggle span:first-child{font-size:13px;line-height:1}
 
 /* Text remains readable over the moving video. */
 .hero-content,.section-title,.project-text,.body-copy,.journey-grid>div,.timeline,.contact>*:not(.contact-mark){text-shadow:0 2px 12px rgba(0,0,0,.88)}
@@ -52,6 +53,7 @@ header,main,footer{position:relative;z-index:2}
 .projects .project:hover .project-art{transform:scale(1.025)}
 @keyframes textGlow{0%,100%{text-shadow:0 2px 13px rgba(0,0,0,.9),0 0 0 rgba(200,220,180,0)}50%{text-shadow:0 2px 13px rgba(0,0,0,.9),0 0 18px rgba(200,220,180,.45)}}
 @media(max-width:640px){.background-scroll{right:3vw;height:42vh;top:28vh}.hero-portrait,.contact-portrait{display:none}}
+@media(max-width:640px){.project-video .video-toggle{right:12px;bottom:12px}}
 @media(max-width:640px){.form-grid{grid-template-columns:1fr}.contact-form{max-width:100%}.message-sent>div{align-items:flex-start;flex-direction:column;gap:18px}}
 @media(prefers-reduced-motion:reduce){.hero h1,.section h2{animation:none}.background-scroll{display:none}.projects .project-art,.projects .project-text{transform:none;transition:none}}
 
