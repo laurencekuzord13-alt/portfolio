@@ -1,20 +1,23 @@
-config/*.txt
-
-logs/
-*.logs
-
-.env
+# System files
 .DS_Store
+Thumbs.db
+Desktop.ini
 
-bin/git_config_profile.cmd
+# Editor settings
+.vscode/
+.idea/
 
-!pages/message-envoye.html
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.cache/
 
-# ignorer tout le contenu du dossier pages
-pages/*
+# Environment files and secrets
+.env
+.env.*
+!.env.example
 
-# Exclure project-views.html de l'ignorance 
-!pages/project-view.html
-
-# Exclure documents.html de l'ignorance
-!pages/documents.html
+# Logs
+*.log
+npm-debug.log*

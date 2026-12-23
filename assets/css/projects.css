@@ -1,0 +1,32 @@
+/* Précisions visuelles pour la liste de projets. */
+.projects-intro{max-width:610px;margin:0;color:#aeb3a8;font-size:13px;line-height:1.8}
+.section-title--projects h2 em{color:#e5c4a4}
+.project-list{margin-top:38px}
+.project{padding:42px 0}
+.project-art strong,.project-art small{text-align:center;padding-left:20px;padding-right:20px}
+.project-text{max-width:470px}
+.project--featured{background:linear-gradient(90deg,#ffffff06,transparent 78%);padding-left:22px;padding-right:22px}
+.project-tools{margin:24px 0;border-top:1px solid #ffffff1f}
+.project-tools p{display:grid;grid-template-columns:118px 1fr;gap:12px;margin:0;padding:11px 0;border-bottom:1px solid #ffffff1a;color:#aeb3a8;font-size:11px;line-height:1.65}
+.project-tools strong{font-size:9px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:#cbd5c3}
+
+/* Retour visuel du formulaire, sans redirection de page. */
+.form-status{min-height:20px;margin:12px 0 0;font-size:12px;line-height:1.5;color:#c6cbc1}.form-status.is-success{color:#c9dfbd}.form-status.is-error{color:#e9b5ad}.contact-form button:disabled{cursor:wait;opacity:.72}
+
+/* Coordonnées : lecture par cartes plutôt que par une longue liste. */
+.contact-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0!important;background:transparent!important;border:0!important;backdrop-filter:none!important}.contact-cards p{display:flex;min-height:94px;flex-direction:column;justify-content:space-between;margin:0!important;padding:17px 18px;background:linear-gradient(145deg,#ffffff0c,transparent);border:1px solid #ffffff24;font-size:12px!important;line-height:1.55!important}.contact-cards strong{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#b9c9ae}.contact-cards a{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#f1f3eb!important;font-size:14px;text-decoration:none}.contact-cards a:after{content:'↗';font-size:16px;color:#b9c9ae}.contact-cards p:nth-child(7),.contact-cards p:nth-child(8){grid-column:span 2;display:grid;grid-template-columns:130px 1fr;min-height:auto;gap:18px;padding:14px 18px;background:#ffffff08}.contact-cards p:nth-child(7) strong,.contact-cards p:nth-child(8) strong{padding-top:2px}.contact-cards p:nth-child(7){margin-top:7px!important}
+
+/* Accès rapides alignés : document et profils sur une même rangée. */
+.contact-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.contact-cards p:not(:nth-child(7)):not(:nth-child(8)){min-height:74px;padding:12px;align-items:center;text-align:center}.contact-cards p:not(:nth-child(7)):not(:nth-child(8)) strong{display:none}.contact-cards p:not(:nth-child(7)):not(:nth-child(8)) a{width:100%;flex-direction:column;justify-content:center;gap:5px;font-size:11px;line-height:1.25}.contact-cards p:not(:nth-child(7)):not(:nth-child(8)) a:before{display:grid;width:27px;height:27px;place-items:center;border:1px solid #b9c9ae80;border-radius:50%;font-size:9px;font-weight:600;letter-spacing:0;text-transform:uppercase;color:#dfe8d7}.contact-cards p:nth-child(1) a:before,.contact-cards p:nth-child(2) a:before{content:'CV'}.contact-cards p:nth-child(3) a:before,.contact-cards p:nth-child(4) a:before{content:'LM'}.contact-cards p:nth-child(5) a:before{content:'in';font-size:13px;text-transform:none}.contact-cards p:nth-child(6) a:before{content:'GH'}.contact-cards p:not(:nth-child(7)):not(:nth-child(8)) a:after{display:none}
+
+/* Version volontairement sobre et contrastée pour les coordonnées. */
+.contact-cards{gap:0;padding:16px!important;background:#0d100c!important;border:1px solid #ffffff2b!important}.contact-cards p{background:transparent!important;border:0!important;border-radius:0}.contact-cards p:not(:nth-child(7)):not(:nth-child(8)){min-height:62px;border-right:1px solid #ffffff25!important}.contact-cards p:nth-child(6){border-right:0!important}.contact-cards p:nth-child(7),.contact-cards p:nth-child(8){grid-column:span 4;grid-template-columns:150px 1fr;min-height:auto;margin:0!important;padding:13px 10px;border-top:1px solid #ffffff25!important}.contact-cards p:nth-child(7){margin-top:10px!important}.contact-cards p:nth-child(8){padding-bottom:2px}.contact-cards p:nth-child(7) strong,.contact-cards p:nth-child(8) strong{color:#b9c9ae}.contact-cards p:nth-child(7),.contact-cards p:nth-child(8){color:#f4f4ef!important}
+
+@media(max-width:640px){
+  .project{padding:25px 0}
+  .project--featured{padding-left:12px;padding-right:12px}
+  .project-tools p{grid-template-columns:1fr;gap:3px}
+  .contact-cards{grid-template-columns:1fr}.contact-cards p:nth-child(7),.contact-cards p:nth-child(8){grid-column:auto;grid-template-columns:1fr;gap:6px}
+}
+
+@media(max-width:640px){.contact-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.contact-cards p:not(:nth-child(7)):not(:nth-child(8)):nth-child(even){border-right:0!important}.contact-cards p:nth-child(7),.contact-cards p:nth-child(8){grid-column:span 2;grid-template-columns:1fr;gap:6px}.contact-cards p:nth-child(7){margin-top:10px!important}}

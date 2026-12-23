@@ -1,14 +1,4 @@
 User-agent: *
 Allow: /
 
-# Zones non publiques (si elles existent)
-Disallow: /admin/
-Disallow: /private/
-Disallow: /tmp/
-
-# Pages d erreur
-Disallow: /403.html
-Disallow: /404.html
-Disallow: /405.html
-
-Sitemap: https://www.monportfolio.test/sitemap.xml
+Sitemap: https://laurenceweb.fr/sitemap.xml

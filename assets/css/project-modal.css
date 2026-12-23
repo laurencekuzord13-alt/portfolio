@@ -1,0 +1,27 @@
+/* Fiche projet ouverte au clic. */
+.project{cursor:pointer}
+.project a{cursor:pointer}
+.project:focus{outline:none}
+.project:focus-visible{outline:1px solid #b7c7ac80;outline-offset:6px}
+.project-modal{width:min(1120px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid #ffffff2b;background:#10140f;color:#f0eee8;box-shadow:0 28px 90px #000b;overflow:hidden}
+.project-modal::backdrop{background:#050705d9;backdrop-filter:blur(7px)}
+.project-modal__close{position:sticky;z-index:2;top:14px;float:right;margin:14px 14px -54px 0;width:40px;height:40px;border:1px solid #ffffff42;border-radius:50%;background:#10140fe8;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.project-modal__grid{display:grid;grid-template-columns:1.12fr .88fr;height:min(680px,calc(100dvh - 32px));min-height:0}
+.project-modal__media{min-height:100%;background:#10140f;overflow:hidden}
+.project-modal__media .project-art{width:100%;height:100%;min-height:0;background-color:#080b08;background-repeat:no-repeat;background-size:contain!important;background-position:center}
+.project-modal__media video{width:100%;height:100%;object-fit:contain;background:#080b08}
+.project-modal__content{display:flex;align-items:center;padding:48px clamp(28px,4vw,56px) 34px;background:linear-gradient(145deg,#192018,#0e120d);overflow-y:auto}
+.project-modal__content .project-text{max-width:100%}
+.project-modal__content .project-text h3{font-size:clamp(38px,3.8vw,56px);line-height:1.05}
+.project-modal__content .project-text>p{font-size:13px;line-height:1.7}
+.project-modal__description{margin:14px 0 0!important;padding-top:14px;border-top:1px solid #ffffff24;color:#c5cabf!important;font-size:13px!important;line-height:1.7!important}
+.project-modal__content .project-text .chips,.project-modal__content .project-tools{margin:18px 0}
+.project-modal__content .project-tools{max-width:100%}
+
+@media(max-width:760px){
+  .project-modal{width:min(100vw - 20px,620px);max-height:calc(100dvh - 20px);overflow:auto}
+  .project-modal__grid{grid-template-columns:1fr;height:auto;min-height:0}
+  .project-modal__media .project-art{height:clamp(240px,58vw,370px);min-height:0;background-size:contain!important}
+  .project-modal__content{display:block;padding:30px 24px 28px;overflow:visible}
+  .project-modal__content .project-text h3{font-size:clamp(38px,11vw,48px)}
+}

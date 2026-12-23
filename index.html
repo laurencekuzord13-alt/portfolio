@@ -1,340 +1,106 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="fr">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio | Laurence Talé KUZORD - Développeuse Web</title>
-  <meta name="title" content="Portfolio de Laurence Talé KUZORD - Développeuse Web" />
-  <meta name="description"
-    content="Portfolio de Laurence Talé KUZORD: développement front-end, intégration responsive, accessibilité et projets web concrets." />
-  <meta name="robots" content="index,follow" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.monportfolio.test/" />
-  <meta property="og:title" content="Portfolio de Laurence Talé KUZORD - Développeuse Web" />
-  <meta property="og:description" content="Interfaces web modernes, performantes et accessibles." />
-  <meta property="og:image" content="https://www.monportfolio.test/img/logo-800x800.webp" />
-  <meta property="og:image:alt" content="Logo du portfolio" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://www.monportfolio.test/" />
-  <meta name="twitter:title" content="Portfolio de Laurence Talé KUZORD - Développeuse Web" />
-  <meta name="twitter:description" content="Interfaces web modernes, performantes et accessibles." />
-
-  <meta name="twitter:image" content="https://www.monportfolio.test/img/logo-800x800.webp" />
-  <meta name="twitter:creator" content="laurenceKuzord" />
-  <link rel="icon" href="img/logo-160x160.webp" type="image/webp" />
-  <link rel="canonical" href="https://www.monportfolio.test/" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b09">
+  <link rel="icon" href="favicon.webp" type="image/webp">
+  <meta name="description" content="Portfolio de développeuse web — Laurence Kuzord">
+  <title> Portfolio de Laurence Kuzord</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/projects.css">
+  <link rel="stylesheet" href="assets/css/project-modal.css">
+  <link rel="stylesheet" href="assets/css/skills.css">
+  <link rel="stylesheet" href="assets/css/language.css">
+  <link rel="stylesheet" href="assets/css/video-background.css">
+  <link rel="stylesheet" href="assets/css/hero-redesign.css">
+  <link rel="stylesheet" href="assets/css/menu-redesign.css">
+  <link rel="stylesheet" href="assets/css/about-editorial.css">
 </head>
-
 <body>
-  <div class="background-scene" aria-hidden="true">
-    <div class="background-overlay"></div>
-  </div>
-
-  <header class="site-header section">
-    <a class="brand" href="#home" aria-label="Retour à l'accueil">
-      <img src="img/logo-110x110.webp" alt="Logo Laurence Talé KUZORD" />
-      <span>Laurence Talé KUZORD</span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
-      aria-label="Ouvrir le menu">Menu</button>
-    <nav class="nav" id="site-nav">
-      <a href="#home" data-i18n="nav_home">Accueil</a>
-      <a href="#about" data-i18n="nav_about">À propos</a>
-      <a href="#skills" data-i18n="nav_skills">Compétences</a>
-      <a href="#projects" data-i18n="nav_projects">Projets</a>
-      <a href="#services" data-i18n="nav_services">Services</a>
-      <a href="#experience" data-i18n="nav_experience">Parcours</a>
-      <a href="#documents" data-i18n="documents_section">Documents</a>
-      <a class="nav-cta" href="#contact" data-i18n="nav_contact">Contact</a>
-    </nav>
+  <video class="site-video is-active" autoplay muted playsinline aria-hidden="true">
+    <source src="assets/videos/gemini_generated_video_c4e65aef.mp4" type="video/mp4">
+  </video>
+  <video class="site-video" muted playsinline aria-hidden="true">
+    <source src="assets/videos/gemini_generated_video_48b785ed.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay" aria-hidden="true"></div>
+  <div class="background-scroll" aria-hidden="true"><span></span></div>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="logo" href="#home">L<span>.</span></a>
+    <nav><a href="#home">Accueil</a><a href="#about">À propos</a><a href="#skills">Compétences</a><a href="#projects">Projets</a><a href="#journey">Parcours</a></nav>
+    <a class="nav-cta" href="#contact">Me contacter <span>↗</span></a>
+    <button class="menu" aria-label="Ouvrir le menu">☰</button>
   </header>
 
-  <main class="site-main">
-    <section id="home" class='hero section'>
-      <div class="hero-content">
-        <p class="eyebrow" data-i18n="hero_eyebrow">Développeuse Web et Web Mobile</p>
-        <h1 class="fade-in" data-i18n="hero_title">Je crée des interfaces web claires, rapides et professionnelles.</h1>
-        <p class="hero-subtitle" data-i18n="hero_subtitle">
-          Je suis Laurence Talé KUZORD. Je transforme des besoins métier en pages web utiles,
-          responsives et faciles à maintenir.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects" data-i18n="hero_cta_projects">Voir mes projets</a>
-          <a class="btn btn-ghost" href="#contact" data-i18n="hero_cta_contact">Me contacter</a>
+  <main>
+    <section class="hero hero--editorial" id="home">
+      <div class="hero-glow"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow"><i></i> PORTFOLIO PERSONNEL · 2026</p>
+        <h1>L’imagination<br>donne <em>forme</em><br>aux idées.<br><em>Le code leur<br>donne vie.</em></h1>
+        <p class="hero-desc">Développeuse Web Front-end.<br>Création d’expériences numériques et de sites web.</p>
+        <div class="hero-buttons"><a class="btn light" href="#projects">Découvrir mes projets <span>↗</span></a><a class="under" href="#contact">Me contacter <span>✉</span></a></div>
+      </div>
+      <figure class="hero-portrait"><img src="assets/images/laurence-hero-portrait.png" alt="Laurence Talé Kuzord" loading="eager"></figure>
+      <div class="flower-stage" aria-label="Illustration animée d'un lys blanc">
+        <div class="halo halo-one"></div><div class="halo halo-two"></div>
+        <div class="lily">
+          <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+          <div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div>
+          <div class="heart"></div>
+          <i class="stamen s1"></i><i class="stamen s2"></i><i class="stamen s3"></i><i class="stamen s4"></i><i class="stamen s5"></i><i class="stamen s6"></i>
         </div>
+        <div class="flower-caption">LILIUM · PURE FORM</div>
       </div>
-      <aside class="hero-panel">
-        <h2 data-i18n="quick_profile_title">Profil rapide</h2>
-        <ul>
-          <li data-i18n="quick_item_training">Formation DWWM (Développeuse web et web mobile)</li>
-          <li data-i18n="quick_item_search">Recherche d'alternance</li>
-          <li data-i18n="quick_item_focus">Focus Full-stack</li>
-          <li data-i18n="quick_item_base">Base solide HTML CSS JavaScript</li>
-        </ul>
-        <div class="stats">
-          <div>
-            <strong>6+</strong>
-            <span data-i18n="stats_projects">projets réalisés</span>
-          </div>
-          <div>
-            <strong>3+</strong>
-            <span data-i18n="stats_technos">technos principales</span>
-          </div>
-          <div>
-            <strong>100%</strong>
-            <span data-i18n="stats_mobile">mobile friendly</span>
-          </div>
-        </div>
-      </aside>
+      <div class="hero-foot"><span>SCROLL POUR EXPLORER</span><b></b><span>01 — 05</span></div>
+      <span class="side-label">DEVELOPMENT · DESIGN · DETAIL</span>
     </section>
 
-    <section id="about" class="section reveal surface">
-      <h2 class="section-title" data-i18n="about_title">À propos de moi</h2>
-      <p class="section-text" data-i18n="about_text_1">
-        Je conçois des expériences web centrées utilisateur, avec une attention forte sur
-        la lisibilité du code, la performance et l'accessibilité.
-      </p>
-      <p class="section-text" data-i18n="about_text_2">
-        Mon objectif: intégrer une équipe en alternance pour contribuer sur des projets concrets,
-        apprendre vite et livrer des interfaces fiables.
-      </p>
-    </section>
-
-    <section id="skills" class="section reveal">
-      <h2 class="section-title" data-i18n="skills_title">Compétences</h2>
-      <div class="skills-grid">
-        <article class="info-card">
-          <h3 data-i18n="skills_front_title">Front-end</h3>
-          <p data-i18n="skills_front_text">HTML5 sémantique, CSS3 moderne (flex/grid), JavaScript vanilla.</p>
-        </article>
-        <article class="info-card">
-          <h3 data-i18n="skills_backend_title">Back-end</h3>
-          <p data-i18n="skills_backend_text">Bases solides en SQL, logique serveur et création d'API REST simples.</p>
-        </article>
-        <article class="info-card">
-          <h3 data-i18n="skills_quality_title">Qualité</h3>
-          <p data-i18n="skills_quality_text">Responsive design, accessibilité de base, structure de code propre.</p>
-        </article>
-        <article class="info-card">
-          <h3 data-i18n="skills_workflow_title">Workflow</h3>
-          <p data-i18n="skills_workflow_text">Git/GitHub, organisation de projet, itération par livrables.</p>
-        </article>
-        <article class="info-card">
-          <h3 data-i18n="skills_soft_title">Soft skills</h3>
-          <p data-i18n="skills_soft_text">Rigueur, autonomie, communication claire et orientation solution.</p>
-        </article>
+    <section class="about about--editorial section" id="about">
+      <div class="section-tag"><span>01</span> À PROPOS</div>
+      <div class="about-editorial-grid">
+        <div class="about-editorial-intro"><h2>Au-delà du<br><em>numérique.</em></h2><p>Je suis passionnée par la création de solutions numériques qui allient réflexion, esthétique et fonctionnalité. Curieuse, rigoureuse et motivée, je souhaite mettre mes compétences au service de projets concrets.</p><a class="about-editorial-link" href="#contact">Parlons de votre projet <span>↗</span></a></div>
+        <figure class="about-workspace"><img src="assets/images/about-workspace-code.jpg" alt="Ordinateur portable affichant du code" loading="lazy"></figure>
+        <div class="about-objectives"><small>Mes objectifs</small><p>Apprendre, innover et évoluer dans un environnement stimulant au sein d’une équipe dynamique.</p></div>
       </div>
     </section>
 
-    <section id="languages" class="section reveal surface">
-      <h2 class="section-title" data-i18n="languages_title">Langues</h2>
-      <p class="section-text">
-        <span data-i18n="languages_line_1">Français : maîtrise orale et écrite.</span><br />
-        <span data-i18n="languages_line_2">Anglais : niveau scolaire (écrit, oral, compréhension).</span><br />
-        <span data-i18n="languages_line_3">Espagnol : A1 intermédiaire (Duolingo).</span>
-      </p>
-    </section>
-
-    <section id="projects" class="section reveal">
-      <h2 class="section-title" data-i18n="projects_title">Mes projets</h2>
-      <div class="projects">
-        <article class="card">
-          <img src="img/logo-800x800.webp" alt="Bourse Tech" loading="lazy" />
-          <div class="card-content">
-            <h3 data-i18n="project_1_title">Bourse Tech</h3>
-            <p data-i18n="project_1_text">
-              Conception d'une interface de consultation orientée données financières, avec une
-              architecture front-end modulaire pour faciliter la maintenance et l'évolution du projet.
-              Mise en place d'une présentation claire des informations (cartes, tableaux, filtres)
-              afin d'améliorer la lecture et la prise de décision utilisateur.
-            </p>
-            <p class="chip-row">
-              <span class="chip">HTML</span>
-              <span class="chip">CSS</span>
-              <span class="chip">JavaScript</span>
-              <span class="chip">Data </span>
-            </p>
-          </div>
-        </article>
-        <article class="card">
-          <img src="img/logo-200x200.webp" alt="Projet Portfolio" loading="lazy" />
-          <div class="card-content">
-            <h3 data-i18n="project_2_title">Portfolio Professionnel</h3>
-            <p data-i18n="project_2_text">
-              Réalisation de mon site vitrine responsive pour présenter mon profil, mes compétences
-              et mes projets de manière structurée. Intégration d'un système de thème clair/sombre,
-              d'animations de reveal au scroll et d'une organisation de sections orientée expérience
-              utilisateur pour renforcer la lisibilité du contenu.
-            </p>
-            <p class="chip-row">
-              <span class="chip">UI</span>
-              <span class="chip">UX</span>
-              <span class="chip">Responsive</span>
-              <span class="chip">Accessibilité</span>
-            </p>
-          </div>
-        </article>
-        <article class="card">
-          <img src="img/logo-96x96.webp" alt="Projet Memoria" loading="lazy" />
-          <div class="card-content">
-            <h3 data-i18n="project_3_title">Memoria</h3>
-            <p data-i18n="project_3_text">
-              Projet centré sur la conception et l'implémentation d'une base de données en SQL natif.
-              Création du schéma relationnel et mise en œuvre complète des opérations CRUD (création,
-              lecture, mise à jour, suppression) pour garantir une gestion fiable des données.
-              Développement des fonctionnalités d'ajout, modification et suppression des pépites,
-              des utilisateurs et des tags, avec une logique métier cohérente et une structure
-              de données durable.
-            </p>
-            <p class="chip-row">
-              <span class="chip">SQL</span>
-              <span class="chip">CRUD</span>
-              <span class="chip">Modélisation</span>
-              <span class="chip">Logique Back-end</span>
-            </p>
-          </div>
-        </article>
-        <article class="card">
-          <img src="img/logo-700x700.webp" alt="Projet Landing Page" loading="lazy" />
-          <div class="card-content">
-            <h3 data-i18n="project_4_title">Landing Page</h3>
-            <p data-i18n="project_4_text">
-              Création d'une landing page responsive et dynamique avec un compte à rebours.
-              Ce projet, réalisé en formation, m'a permis de concevoir pour la première fois
-              une landing page complète, claire et adaptée à tous les écrans.
-            </p>
-            <p class="chip-row">
-              <span class="chip">HTML</span>
-              <span class="chip">CSS</span>
-              <span class="chip">JavaScript</span>
-            </p>
-          </div>
-        </article>
+    <section class="skills section" id="skills">
+      <div class="section-tag"><span>02</span> SAVOIR-FAIRE</div>
+      <div class="section-title"><h2>Des idées bien pensées.<br><em>Des expériences bien construites.</em></h2><p>Les outils que j'utilise pour imaginer, concevoir et développer des produits web.</p></div>
+      <div class="skill-grid skill-grid--two">
+        <article class="skill-card reveal"><small>01 / INTERFACES</small><h3>Front-end</h3><div class="chips"><b>React</b><b>Next.js</b><b>JavaScript</b><b>HTML</b><b>CSS</b><b>Responsive Design</b></div></article>
+        <article class="skill-card reveal"><small>02 / ENVIRONNEMENT</small><h3>Outils</h3><div class="chips"><b>Git</b><b>GitHub</b><b>VS Code</b><b>Figma</b><b>Vite</b><b>Blender</b></div></article>
       </div>
     </section>
 
-    <section id="services" class="section reveal surface">
-      <h2 class="section-title" data-i18n="services_title">Services que je peux proposer</h2>
-      <div class="services-list">
-        <article class="info-card">
-          <h3 data-i18n="service_1_title">Intégration web</h3>
-          <p data-i18n="service_1_text">Transformation de maquettes en pages HTML/CSS propres et adaptatives.</p>
-        </article>
-        <article class="info-card">
-          <h3 data-i18n="service_2_title">Amélioration UX</h3>
-          <p data-i18n="service_2_text">Reprise d'interfaces existantes pour clarifier la navigation et les contenus.
-          </p>
-        </article>
-        <article class="info-card">
-          <h3 data-i18n="service_3_title">Maintenance front</h3>
-          <p data-i18n="service_3_text">Corrections, optimisation visuelle, et fiabilisation de pages existantes.</p>
-        </article>
-        <article class="info-card">
-          <h3 data-i18n="service_4_title">Back-end junior</h3>
-          <p data-i18n="service_4_text">Mise en place de bases de donnees, routes API simples et logique CRUD pour
-            petites applications.</p>
-        </article>
+    <section class="projects section" id="projects">
+      <div class="section-tag"><span>03</span> TOUTES LES RÉALISATIONS</div>
+      <div class="section-title section-title--projects"><h2>Tous mes projets,<br><em>à découvrir en détail.</em></h2><p>Une vue d’ensemble de mes réalisations, de la conception d’interfaces aux expériences digitales et créations 3D.</p></div>
+      <p class="projects-intro">Des projets conçus avec intention, pour des expériences numériques claires et utiles.</p>
+      <div class="project-list" aria-label="Sélection de projets">
+        <article class="project reveal"><div class="project-art art-one" style="background-image:linear-gradient(#111a1055,#111a1055),url('assets/images/tech-academy-homepage-loaded.png');background-size:cover;background-position:center"><span class="art-index">01</span><div class="art-orbit"></div><strong>TECH ACADEMY</strong><small>FORMATION · NUMÉRIQUE</small></div><div class="project-text"><small>SITE VITRINE · FORMATION</small><h3>Tech Academy</h3><p>Site vitrine d’un centre de découverte et d’initiation aux technologies du numérique, conçu pour présenter les programmes, activités, actualités et moyens de contact.</p><div class="chips"><b>Site vitrine</b><b>Navigation</b><b>Responsive</b><b>UX</b></div><a class="line-link" href="#" data-link="techacademy" target="_blank" rel="noopener">Voir le site <span>↗</span></a></div></article>
+        <article class="project reverse reveal"><div class="project-art art-two" style="background-image:linear-gradient(#111a10a8,#111a10a8),url('assets/images/reservation-salles-interface.webp');background-size:cover;background-position:center"><span class="art-index">02</span><div class="art-orbit"></div><strong>BOOKING</strong><small>ROOMS & EVENTS</small></div><div class="project-text"><small>INTERFACE WEB · RESPONSIVE</small><h3>Gestionnaire de réservations</h3><p>Interface de consultation de salles et d’événements, pensée pour rendre les informations de capacité, disponibilité et réservation faciles à comprendre.</p><div class="chips"><b>React</b><b>Interface</b><b>Responsive</b><b>UX</b></div></div></article>
+        <article class="project reveal"><div class="project-art art-three" style="background-image:linear-gradient(#111a10a8,#111a10a8),url('assets/images/studio-virtuel-contact.webp');background-size:cover;background-position:center"><span class="art-index">03</span><div class="art-orbit"></div><strong>STUDIO</strong><small>INTERFACE WEB</small></div><div class="project-text"><small>STAGE · FRONT-END</small><h3>Studio Virtuel</h3><p>Contribution à une interface web : espaces clairs, formulaires, échanges et notifications, avec une attention portée à l’ergonomie et aux parcours utilisateurs.</p><div class="chips"><b>HTML</b><b>CSS</b><b>JavaScript</b><b>Accessibilité</b><b>IA assistée</b></div></div></article>
+        <article class="project reveal"><div class="project-art project-video"><video autoplay muted loop playsinline aria-label="Vidéo de réalisation Blender"><source src="assets/videos/Video%20Project%201.mp4" type="video/mp4"></video><span class="art-index">04</span><strong>BLENDER</strong><small>3D DESIGN</small></div><div class="project-text"><small>DESIGN 3D · BLENDER</small><h3>Créations Blender</h3><p>Cette vidéo présente mon travail de modélisation 3D réalisé avec Blender.</p><div class="chips"><b>Blender</b><b>Modélisation 3D</b><b>Rendu</b><b>Animation</b></div></div></article>
+        <article class="project reverse reveal"><div class="project-art art-one" style="background-image:linear-gradient(#111a10a8,#111a10a8),url('assets/images/logo-96x96.webp');background-size:cover;background-position:center"><span class="art-index">05</span><div class="art-orbit"></div><strong>MEMORIA</strong><small>KNOWLEDGE APP</small></div><div class="project-text"><small>APPLICATION DE CONNAISSANCES</small><h3>Memoria</h3><p>Application personnelle d’organisation des connaissances, conçue pour classer les informations et simplifier leur consultation.</p><div class="chips"><b>Interface</b><b>Organisation</b><b>UX</b><b>Responsive</b></div></div></article>
+        <article class="project reveal"><div class="project-art art-two" style="background-image:linear-gradient(#111a10a8,#111a10a8),url('assets/images/logo-200x200.webp');background-size:cover;background-position:center"><span class="art-index">06</span><div class="art-orbit"></div><strong>PORTFOLIO</strong><small>IDENTITÉ NUMÉRIQUE</small></div><div class="project-text"><small>SITE VITRINE · RESPONSIVE</small><h3>Portfolio professionnel</h3><p>Site vitrine responsive présentant le profil, les compétences et les projets, avec thème clair/sombre, animations au défilement et une structure centrée sur l'expérience utilisateur.</p><div class="chips"><b>HTML</b><b>CSS</b><b>JavaScript</b><b>Accessibilité</b></div></div></article>
+        <article class="project reverse reveal"><div class="project-art art-three" style="background-image:linear-gradient(#111a10a8,#111a10a8),url('assets/images/logo-700x700.webp');background-size:cover;background-position:center"><span class="art-index">07</span><div class="art-orbit"></div><strong>LANDING</strong><small>RESPONSIVE PAGE</small></div><div class="project-text"><small>LANDING PAGE · FORMATION</small><h3>Landing Page</h3><p>Landing page responsive et dynamique avec compte à rebours, conçue pour être claire et adaptée à tous les écrans.</p><div class="chips"><b>HTML</b><b>CSS</b><b>JavaScript</b><b>Responsive</b></div></div></article>
+        <article class="project project--featured reveal"><div class="project-art art-one" style="background-image:linear-gradient(#111a1070,#111a1070),url('assets/images/Screenshot%202026-12-09%20161643.png');background-size:cover;background-position:center"></div><div class="project-text"><small>APPLICATION WEB · E-COMMERCE CULTUREL</small><h3>Skoletoon's</h3><p>Application web immersive de l’écosystème Skoleom : collections mode, boutique, contenus éditoriaux, espace musique et expériences interactives. La navigation multilingue et les parcours produits sont pensés pour rester fluides sur tous les écrans.</p><div class="project-tools" aria-label="Outils utilisés pour Skoletoon's"><p><strong>Interface</strong><span>Next.js · React · TypeScript · Tailwind CSS · Sass · Framer Motion</span></p><p><strong>Médias & expérience</strong><span>Recharts · WaveSurfer.js · AudioMotion</span></p><p><strong>Qualité</strong><span>ESLint · Prettier · Playwright · Husky · Git</span></p></div><a class="line-link" href="https://skoletoons.com/" target="_blank" rel="noopener">Voir le site <span>↗</span></a></div></article>
       </div>
     </section>
 
-    <section id="experience" class="section reveal">
-      <h2 class="section-title" data-i18n="experience_title">Parcours</h2>
-      <div class="timeline">
-        <article class="timeline-item">
-          <p class="timeline-date" data-i18n="exp_1_date">Depuis mai 2026</p>
-          <h3 data-i18n="exp_1_title">Formation CDA en alternance - Cloud Campus</h3>
-          <p data-i18n="exp_1_text">Formation Conceptrice Developpeuse d'Applications en alternance avec une entreprise.</p>
-        </article>
-        <article class="timeline-item">
-          <p class="timeline-date" data-i18n="exp_2_date">Actuellement</p>
-          <h3 data-i18n="exp_2_title">Portfolio et projets personnels</h3>
-          <p data-i18n="exp_2_text">Creation de projets concrets pour renforcer la qualite de livraison front-end.</p>
-        </article>
-        <article class="timeline-item">
-          <p class="timeline-date" data-i18n="exp_3_date">2025 - 2026</p>
-          <h3 data-i18n="exp_3_title">Formation Developpeuse Web et Web Mobile</h3>
-          <p data-i18n="exp_3_text">Approfondissement en integration web, JavaScript et bonnes pratiques de projet.</p>
-        </article>
-        <article class="timeline-item">
-          <p class="timeline-date" data-i18n="exp_4_date">2022 - 2025</p>
-          <h3 data-i18n="exp_4_title">Formation en bureautique et en programmation - Tech Academy (Togo)</h3>
-          <p data-i18n="exp_4_text">Formation pratique en outils bureautiques et en bases de la programmation.</p>
-        </article>
-        <article class="timeline-item">
-          <p class="timeline-date" data-i18n="exp_5_date">2023 - 2024</p>
-          <h3 data-i18n="exp_5_title">Baccalaureat scientifique - Lycee d'Agoe Centre (Togo)</h3>
-          <p data-i18n="exp_5_text">Diplome obtenu, equivalent au baccalaureat francais.</p>
-        </article>
-      </div>
+    <section class="journey section" id="journey">
+      <div class="section-tag"><span>04</span> PARCOURS</div>
+      <div class="journey-grid"><div><h2>Un parcours<br><em>en mouvement.</em></h2><p>Expériences, formations et étapes qui nourrissent mon évolution professionnelle.</p></div><div class="timeline"><h3>Expériences</h3><article><small>2025 — 2026</small><div><h4>Stage — développement web Front-end</h4><p>Contribution à des interfaces responsives, à des formulaires, à l’accessibilité et à des parcours utilisateurs clairs, avec notifications et ajustements d’interface.</p></div></article><article><small>ACTUELLEMENT</small><div><h4>Portfolio et projets personnels</h4><p>Création de projets concrets pour renforcer la qualité de livraison front-end.</p></div></article><h3 class="subhead">Formation</h3><article><small>DEPUIS MAI 2026</small><div><h4>Formation CDA — Cloud Campus</h4><p>Formation de conceptrice développeuse d'applications.</p></div></article><article><small>2025 — 2026</small><div><h4>Développeuse Web et Web Mobile</h4><p>Approfondissement en intégration web, JavaScript et bonnes pratiques de projet.</p></div></article><article><small>2022 — 2025</small><div><h4>Tech Academy, Togo</h4><p>Formation pratique en bureautique et bases de la programmation.</p></div></article></div></div>
     </section>
 
-    <section id="documents" class="section reveal surface">
-      <h2 class="section-title" data-i18n="documents_title">Mes documents</h2>
-      <p class="section-text" data-i18n="documents_subtitle">Accédez à mon CV et ma lettre de motivation</p>
-      <div class="documents-grid"
-        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
-        <article class="document-card"
-          style="padding: 1.5rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border);">
-          <h3 data-i18n="cv_title">Curriculum Vitae</h3>
-          <p data-i18n="cv_description">Mon CV détaillé en français</p>
-          <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
-            <a href="docs/cv_laure.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"
-              data-i18n="view_cv_fr">Voir mon CV (FR)</a>
-            <a href="docs/_CV - KUZORD Laurence Talé.pdf" download class="btn btn-ghost" data-i18n="download_cv_fr">Télécharger mon CV
-              (FR)</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" class="section reveal surface">
-      <h2 class="section-title" data-i18n="contact_title">Contact</h2>
-      <form class="contact-form" action="https://formsubmit.co/laurencekuzord13@gmail.com" method="POST"
-        data-next-path="pages/message-envoye.html">
-        <input type="hidden" name="_subject" value="Nouveau message depuis ton portfolio" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_next" value="https://formsubmit.co/thanks" />
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-        <input type="text" name="name" required autocomplete="name" placeholder="Nom complet"
-          data-i18n-placeholder="contact_name" />
-        <input type="email" name="email" required autocomplete="email" placeholder="Email"
-          data-i18n-placeholder="contact_email" />
-        <textarea name="message" rows="5" required placeholder="Votre message"
-          data-i18n-placeholder="contact_message"></textarea>
-        <button type="submit" data-i18n="contact_submit">Envoyer</button>
-      </form>
-      <div class="contact-cards">
-        <p class="section-text"><strong data-i18n="contact_email_label">Email:</strong> laurencekuzord13@gmail.com</p>
-        <p class="section-text">
-          <strong data-i18n="contact_whatsapp_label">WhatsApp:</strong>
-          <a href="https://wa.me/33768165909?text=Bonjour%20Laurence%2C%20je%20vous%20contacte%20depuis%20votre%20portfolio."
-            target="_blank" rel="noopener noreferrer" data-i18n="contact_whatsapp_cta">Vous écrire sur WhatsApp</a>
-        </p>
-        <p class="section-text">
-          <strong data-i18n="contact_linkedin_label">LinkedIn:</strong>
-          <a href="https://www.linkedin.com/in/laurence-kuzord" target="_blank" rel="noopener noreferrer"
-            data-i18n="contact_linkedin_cta">Voir votre profil LinkedIn</a>
-        </p>
-        <p class="section-text"><strong data-i18n="contact_availability_label">Disponibilité:</strong> <span
-            data-i18n="contact_availability_value">Alternance Conceptrice développeuse d'application (CDA) / Projets
-            full-stack</span></p>
-        <p class="section-text"><strong data-i18n="contact_zone_label">Zone:</strong> <span
-            data-i18n="contact_zone_value">France (remote ou hybride)</span></p>
-      </div>
-    </section>
+    <section class="contact section" id="contact"><div class="contact-mark">✳</div><img class="contact-portrait" src="assets/images/laurence-portrait-profil-studio.webp" alt="Laurence Talé Kuzord" loading="lazy"><div class="section-tag"><span>05</span> ÉCRIVONS LA SUITE</div><h2>Créons quelque chose de<br><em>remarquable ensemble.</em></h2><p class="contact-prompt">Vous recrutez une développeuse web ou souhaitez collaborer sur un projet ? Échangeons ensemble.</p><form class="contact-form contact-form--reference" action="https://formspree.io/f/mjyrpeoo" method="post"><input type="hidden" name="_subject" value="Nouveau message depuis le portfolio de Laurence"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="" data-formsubmit-next><input name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Nom complet" aria-label="Nom complet"><input name="email" type="email" autocomplete="email" required maxlength="190" placeholder="E-mail" aria-label="E-mail"><textarea name="message" required minlength="10" maxlength="5000" rows="5" placeholder="Votre message" aria-label="Votre message"></textarea><div class="website-field" aria-hidden="true"><label>Site web<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div><button class="btn light" type="submit">Envoyer <span>↗</span></button></form><div class="contact-cards"><p><strong>CV :</strong> <a href="assets/document/CV_Laurence_Tale_Kuzord_Portfolio.pdf" download>Télécharger mon CV</a></p><p><strong>CV (English) :</strong> <a href="assets/document/CV_Laurence_Tale_Kuzord_Portfolio_English.pdf" download>Download my CV</a></p><p><strong>Lettre de motivation :</strong> <a href="assets/document/Lettre_motivation_Laurence_KUZORD.docx.pdf" download>Télécharger ma lettre</a></p><p><strong>Cover letter :</strong> <a href="assets/document/Cover_Letter_Laurence_Tale_Kuzord_English.pdf" download>Download my cover letter</a></p><p><strong>LinkedIn :</strong> <a href="https://www.linkedin.com/in/laurence-kuzord" target="_blank" rel="noopener">Voir mon profil LinkedIn</a></p><p><strong>GitHub :</strong> <a href="https://github.com/laurence-kuzord13-alt" target="_blank" rel="noopener">Voir mon profil GitHub</a></p><p><strong>Disponibilité :</strong> Ouverte aux opportunités en CDI, CDD et missions professionnelles, y compris en freelance.</p><p><strong>Zone :</strong> France · remote ou hybride</p></div></section>
   </main>
-
-  <footer class="site-footer section">
-    <p>
-      &copy; <span id="js-year">2026</span>
-      <span data-i18n="footer_text">Laurence Talé KUZORD - Portfolio</span>
-    </p>
-  </footer>
-
-  <script src="assets/js/app.js"></script>
-</body>
-
-</html>
+  <footer><a class="logo" href="#home">L<span>.</span></a><p>© <span id="year"></span> Laurence Talé Kuzord · Fait avec intention.</p><div><a href="https://www.linkedin.com/in/laurence-kuzord" data-social="linkedin">LinkedIn ↗</a><a href="https://github.com/laurencekuzord13-alt" data-social="github">GitHub ↗</a></div></footer>
+  <script src="assets/js/content.js"></script><script src="assets/js/script.js"></script><script src="assets/js/language-switch.js"></script>
+</body></html>
