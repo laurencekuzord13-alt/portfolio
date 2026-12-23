@@ -21,14 +21,12 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 // Navigation d'une seule page, avec une adresse propre sans ancre ni index.html.
 const cleanPath = window.location.pathname.replace(/index\.html$/i, '') || '/';
-const initialSection = window.location.hash.slice(1);
 const canCleanAddress = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
 if (canCleanAddress && (window.location.pathname !== cleanPath || window.location.hash)) {
   window.history.replaceState(null, '', cleanPath);
 }
-if (initialSection) {
-  requestAnimationFrame(() => document.getElementById(initialSection)?.scrollIntoView({ behavior: 'auto' }));
-}
+window.addEventListener('pageshow', () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (event) => {
     const section = document.getElementById(link.getAttribute('href').slice(1));
