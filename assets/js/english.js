@@ -35,7 +35,7 @@ translateText('.skills .section-tag', '02  SKILLS');
 translateHtml('.skills .section-title h2', 'Thoughtful ideas.<br><em>Well-crafted experiences.</em>');
 translateText('.skills .section-title p', 'The tools I use to imagine, design and build web experiences.');
 document.querySelectorAll('.skill-card').forEach((card, index) => {
-  const labels = [['01 / INTERFACES', 'Front-end'], ['02 / WORKFLOW', 'Tools']];
+  const labels = [['01 / INTERFACES', 'Front-end'], ['02 / WORKFLOW', 'Tools'], ['03 / SERVER & DATA', 'Back-end']];
   card.querySelector('small').textContent = labels[index][0];
   card.querySelector('h3').textContent = labels[index][1];
 });

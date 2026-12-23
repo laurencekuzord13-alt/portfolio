@@ -16,6 +16,15 @@
 .about-objectives p{margin-top:13px}
 .about-editorial-link{display:inline-block;margin-top:22px;padding-bottom:7px;border-bottom:1px solid #d9b78e;color:#f3eee6;text-decoration:none;font-size:11px}
 .about-editorial-link span{margin-left:14px}
+.about-personal-portrait{width:min(100%,220px);margin:22px 0 0;overflow:hidden;border:1px solid #ffffff30}
+.about-personal-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top}
+.section-portrait{display:block;width:100%;object-fit:cover;border:1px solid #ffffff30}
+.projects-heading-layout{display:grid;grid-template-columns:minmax(0,760px);gap:24px;margin:60px 0 28px}
+.projects-heading-layout .section-title{margin:0;display:block}
+.projects-heading-layout .section-title>p{margin:24px 0 0}
+.section-portrait--projects{width:min(100%,230px);aspect-ratio:4/5;object-position:center 25%}
+.section-portrait--journey{width:min(100%,320px);aspect-ratio:4/3;margin:32px 0 0;object-position:center}
+@media(max-width:640px){.projects-heading-layout{gap:16px;margin:40px 0 24px}.projects-heading-layout .section-title h2{font-size:clamp(34px,8vw,45px)}.projects-heading-layout .section-title>p{margin-top:16px}.section-portrait--projects{width:min(100%,180px)}.section-portrait--journey{width:min(100%,280px);margin-top:24px}}
 
 @media(max-width:900px){.about-editorial-grid{grid-template-columns:1fr 1fr;gap:36px}.about-objectives{grid-column:1/-1;padding-left:0;border-left:0;border-top:1px solid #d9b78e80;padding-top:24px}.about-objectives p{max-width:510px}}
 @media(max-width:640px){.about-editorial-grid{grid-template-columns:1fr;margin-top:44px;gap:28px}.about-editorial-intro h2{font-size:52px}.about-editorial-intro p{margin-top:20px}.about-workspace img{aspect-ratio:1.45/1}.about-objectives{grid-column:auto}.about-objectives p{font-size:13px}}
