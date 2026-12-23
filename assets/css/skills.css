@@ -1,0 +1,7 @@
+/* Quatre catégories de compétences, sans modifier les autres sections. */
+.skill-grid--four{grid-template-columns:repeat(4,1fr)}
+.skill-grid--two{grid-template-columns:repeat(2,1fr)}
+
+@media(max-width:1050px) and (min-width:641px){
+  .skill-grid--four{grid-template-columns:repeat(2,1fr)}
+}

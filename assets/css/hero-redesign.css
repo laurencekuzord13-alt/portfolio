@@ -1,0 +1,37 @@
+/* Editorial home page: portrait foreground, moving video ambience in the background. */
+.hero.hero--editorial{min-height:0;height:clamp(720px,100svh,920px);padding:104px 8vw 78px;background-image:linear-gradient(90deg,#090806 0%,#090806f2 37%,#090806aa 57%,#09080620 78%,#09080608 100%),radial-gradient(circle at 74% 27%,#9a65402e,transparent 28%),url("../images/laurence-hero-portrait.png");background-repeat:no-repeat;background-position:center,center,right 4vw bottom 14px;background-size:cover,cover,auto 82%}
+.hero.hero--editorial:after{background:linear-gradient(90deg,#09080645 0%,transparent 80%)}
+.hero--editorial .hero-content{max-width:570px}
+.hero--editorial .eyebrow{color:#e5cfb6;margin-bottom:28px}
+.hero--editorial .eyebrow i{background:#e8c69f;box-shadow:0 0 12px #e8c69f}
+.hero--editorial h1{font-size:clamp(56px,5vw,88px);letter-spacing:-.06em;line-height:.94}
+.hero--editorial h1 em{color:#e4c4a4}
+.hero--editorial .hero-desc{max-width:310px;margin:24px 0;color:#eee8df;font-size:15px;line-height:1.65}
+.hero--editorial .hero-buttons{margin-top:22px}
+.hero--editorial .btn.light{background:#ead0af;color:#16110d;border-radius:999px;padding:17px 24px}
+.hero--editorial .under{border:1px solid #ffffff85;border-radius:999px;padding:16px 21px;color:#fff}
+.hero--editorial .hero-portrait{display:none}
+.hero--editorial .flower-stage{display:none}
+.hero--editorial .hero-foot{color:#e9ceb0;bottom:26px}
+.hero--editorial .hero-foot b{background:#e9ceb0}
+.hero--editorial .side-label{color:#e9ceb0}
+.topbar{background:#09080680}
+
+@media(max-width:900px){
+  .hero.hero--editorial{height:clamp(740px,100svh,850px);padding:104px 7vw 70px;background-size:cover,cover,auto 80%;background-position:center,center,right -3vw bottom 12px}
+  .hero--editorial .hero-content{max-width:480px}
+}
+@media(max-width:640px){
+  .hero.hero--editorial{min-height:0;height:100svh;padding:100px 7vw 66px;background-image:linear-gradient(180deg,#090806da 0%,#090806bc 43%,#09080626 100%),linear-gradient(90deg,#090806a8 0%,transparent 100%),url("../images/laurence-hero-portrait.png");background-size:cover,cover,auto 60%;background-position:center,center,right -4vw bottom 8px}
+  .hero--editorial .hero-content{max-width:100%}
+  .hero--editorial h1{font-size:clamp(48px,12.5vw,66px);max-width:300px}
+  .hero--editorial .hero-desc{max-width:250px;font-size:13px;margin:18px 0}
+  .hero--editorial .hero-buttons{gap:12px}
+  .hero--editorial .btn.light,.hero--editorial .under{padding:13px 15px;font-size:10px}
+  .hero--editorial .hero-foot{bottom:22px}
+}
+
+/* English headings use more words; keep them fully inside the viewport. */
+html[lang="en"] .hero--editorial h1{font-size:clamp(50px,4.5vw,80px);max-width:520px}
+html[lang="en"] .hero--editorial .hero-desc{max-width:285px}
+@media(max-width:640px){html[lang="en"] .hero--editorial h1{font-size:clamp(45px,11vw,60px);max-width:285px}}
