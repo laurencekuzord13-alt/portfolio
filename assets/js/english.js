@@ -115,11 +115,14 @@ translateText('.journey-grid > div > p', 'Experiences, training and milestones t
 document.querySelector('.timeline > h3').textContent = 'Experience';
 const timeline = document.querySelectorAll('.timeline article');
 const journeyContent = [
+  ['2025 — 2026', 'Web and Mobile Web Developer — Skoleom Platform Inc.', 'Work-study programme in Paris with Cloud Campus: designing websites and web applications, building modern responsive interfaces, using collaboration tools and contributing to project management.'],
   ['2025 — 2026', 'Internship — Front-end Web Development', 'Contributed to responsive interfaces, forms, accessibility and clear user journeys, including notifications and interface refinements.'],
   ['CURRENTLY', 'Portfolio and personal projects', 'Building practical projects to strengthen front-end delivery quality.'],
   ['SINCE MAY 2026', 'Application Designer and Developer training — Cloud Campus', 'Application designer and developer training programme.'],
   ['2025 — 2026', 'Web and Mobile Web Developer', 'Deepening web integration, JavaScript and project best practices.'],
-  ['2022 — 2025', 'Tech Academy, Togo', 'Practical training in office software and programming fundamentals.']
+  ['2022 — 2025', 'Tech Academy, Togo', 'Practical training in office software and programming fundamentals.'],
+  ['2024 — 2025', 'Mathematics — University of Lomé', 'University studies in mathematics in Lomé, Togo.'],
+  ['2023 — 2024', 'Scientific Baccalaureate', 'Lycée d’Agoè-Nyivé Centre, Togo.']
 ];
 timeline.forEach((item, index) => {
   item.querySelector('small').textContent = journeyContent[index][0];
