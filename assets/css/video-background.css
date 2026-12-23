@@ -31,6 +31,7 @@ header,main,footer{position:relative;z-index:2}
 .contact-portrait{position:absolute;right:10vw;bottom:0;width:min(23vw,280px);height:370px;object-fit:cover;object-position:center top;opacity:.88;filter:drop-shadow(0 12px 24px rgba(0,0,0,.48))}
 .contact .section-tag,.contact h2,.contact>p,.contact>.btn{position:relative;z-index:2}
 .contact-form{position:relative;z-index:2;max-width:520px;display:grid;gap:14px;margin-top:24px;padding:18px;background:rgba(4,8,5,.45);border-left:2px solid rgba(238,236,229,.7);backdrop-filter:blur(4px)}
+.contact-disclosure{position:relative;z-index:2;margin-top:24px}.contact-disclosure summary{width:fit-content;cursor:pointer;list-style:none}.contact-disclosure summary::-webkit-details-marker{display:none}.contact-disclosure summary:focus-visible{outline:2px solid #b7c7ac;outline-offset:3px}.contact-disclosure[open] summary span{display:inline-block;transform:rotate(180deg)}
 .contact-form label{display:grid;gap:6px;color:#f5f4ef;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .contact-form input,.contact-form textarea{width:100%;border:1px solid rgba(238,236,229,.4);border-radius:0;background:rgba(9,11,9,.78);color:#fff;font:14px "DM Sans",sans-serif;padding:10px 12px;resize:vertical}
 .contact-form input:focus,.contact-form textarea:focus{outline:2px solid #b7c7ac;outline-offset:2px}
@@ -53,3 +54,8 @@ header,main,footer{position:relative;z-index:2}
 @media(max-width:640px){.background-scroll{right:3vw;height:42vh;top:28vh}.hero-portrait,.contact-portrait{display:none}}
 @media(max-width:640px){.form-grid{grid-template-columns:1fr}.contact-form{max-width:100%}.message-sent>div{align-items:flex-start;flex-direction:column;gap:18px}}
 @media(prefers-reduced-motion:reduce){.hero h1,.section h2{animation:none}.background-scroll{display:none}.projects .project-art,.projects .project-text{transform:none;transition:none}}
+
+/* Keep the moving background sharp behind page content. */
+.topbar.topbar,.body-copy,.project-text,.section-title>p,.contact>p,.contact-form,.contact-cards,.journey .timeline article{backdrop-filter:none}
+.video-overlay{background:transparent}
+.skills,.projects{background:rgba(9,11,9,.18)}

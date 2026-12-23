@@ -9,6 +9,14 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+// Ne charge la vidéo du projet que lorsqu'elle approche de l'écran.
+const projectVideoObserver = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) target.play().catch(() => {});
+    else target.pause();
+  });
+}, { rootMargin: '200px' });
+document.querySelectorAll('.project-video video').forEach(video => projectVideoObserver.observe(video));
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Navigation d'une seule page, avec une adresse propre sans ancre ni index.html.
