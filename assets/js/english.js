@@ -33,7 +33,7 @@ document.querySelector('.menu')?.setAttribute('aria-label', 'Open menu');
 document.querySelectorAll('.logo[aria-label]').forEach((logo) => logo.setAttribute('aria-label', 'Laurence Talé Kuzord — home'));
 translateHtml('.eyebrow', '<i></i> PERSONAL PORTFOLIO · 2026');
 translateHtml('.hero h1', 'Imagination<br>gives <em>shape</em><br>to ideas.<br><em>Code brings<br>them to life.</em>');
-translateHtml('.hero-desc', 'Front-end Web Developer.<br>Creating digital experiences and websites.');
+translateHtml('.hero-desc', 'Full-stack web developer.<br>I build websites and applications, from front-end interfaces to back-end functionality.');
 translateHtml('.hero-buttons .btn', 'Explore my projects <span>↗</span>');
 translateHtml('.hero-buttons .under', 'Contact me <span>✉</span>');
 translateText('.hero-foot span:first-child', 'SCROLL TO EXPLORE');
